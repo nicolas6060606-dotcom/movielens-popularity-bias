@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Popularity · MovieLens study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#192c32;font:17px/1.6 system-ui,sans-serif;max-width:1100px;padding:0 5% 60px}
+header,nav,.key,.pair{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #aab9b6;padding:22px 0;font-size:14px}
+a{color:#00675e;text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.035em}
+h1{font-size:clamp(48px,7vw,82px);margin:44px 0 12px}
+h2{font-size:clamp(32px,4vw,46px);max-width:760px;margin:10px 0 20px}
+p{max-width:760px}section,footer{border-top:1px solid #aab9b6;margin-top:44px;padding-top:28px}
+.lead{font:clamp(21px,2.4vw,28px)/1.42 Georgia,serif;margin:0 0 26px}
+small,.key,footer{font-size:14px;color:#455c60}
+figure{margin:26px 0;background:#fff;border:1px solid #d8dfda;padding:clamp(16px,3vw,34px)}
+select{font:inherit;color:#873b1c;background:white;padding:8px;border:1px solid #c5a38a;max-width:100%}
+.key{justify-content:flex-start;font-weight:600;color:#00675e}
+.row{display:grid;grid-template-columns:185px 1fr;align-items:center;gap:16px;border-bottom:1px solid #e2e7e3;padding:15px 0}
+.track{display:grid;grid-template-columns:1fr 74px;align-items:center;text-align:right;font:600 15px/1.55 system-ui;font-variant-numeric:tabular-nums}
+.bar{background:#08786e;height:12px}.track+.track .bar{background:#bd5528}
+figcaption{margin-top:16px;font-size:14px;color:#43595e}
+aside{border-left:3px solid #bc5428;padding-left:18px;max-width:750px;margin:26px 0}
+table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 5px;border-bottom:1px solid #d7deda;text-align:right}th:first-child,td:first-child{text-align:left}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:4px}table{font-size:12px}th,td{padding:8px 2px}nav{gap:12px}body{font-size:16px}header{gap:8px}}
+</style>
+<header><strong>MovieLens / Ranking study</strong><nav><a href="#methods">Methods</a><a href="#checks">Checks</a><a href="https://github.com/nicolas6060606-dotcom/movielens-popularity-bias">GitHub ↗</a></nav></header>
+<main>
+<h1>Beyond Popularity</h1>
+<p class="lead">Can more recommendations go to less popular movies while fewer distinct movies reach the list?</p>
+<p>Yes. A popularity penalty increased the long tail’s share of simulated recommendations from <b>3.35% to 16.41%</b>. Yet the number of different long-tail movies fell from <b>168 to 65</b>.</p>
+<small>Retrospective per-user comparison · 588 users · 10 recommendations each</small>
+<figure>
+<div class="key">Item CF <span>vs.</span><select id="choice" aria-label="Compare Item CF with"><option>Popularity rerank</option><option>Seeded ties · exploratory</option><option>Positive CF · exploratory</option></select></div>
+<div id="chart" aria-live="polite"></div>
+<figcaption id="note"></figcaption>
+</figure>
+<p>Each row starts at zero and scales to the larger of the two values. The first bar is item-based collaborative filtering (CF). The second shows the selected reranking rule. <a href="https://github.com/nicolas6060606-dotcom/movielens-popularity-bias/blob/main/results/exploratory_mechanism.csv">View comparison data</a></p>
+<aside>Each user’s own ratings follow time order. Later ratings from other users can affect the catalog, popularity counts and item similarities. These results describe offline retrieval on one snapshot.</aside>
+<section id="methods"><h2>How did five films take half the long-tail slots?</h2>
+<p>For each unseen movie, the model combines similarities to movies a user rated. A pair needs at least three training users who rated both movies four stars or higher. Ratings above 3.5 add weight and lower ratings subtract it.</p>
+<p>The reranker subtracts half the normalized log rating count from scaled relevance. A film with one training rating gets no deduction. Movies without a retained link to the profile share the same raw CF score of zero. When final scores tie, higher counts win, followed by lower movie IDs.</p>
+<p>That ordering repeatedly selected the same titles. Five films with just one training rating each took <b>497 of 965</b> long-tail slots. Across those 965 slots, <b>910</b> lacked a link to a nonzero-weight profile movie.</p>
+<p>The long tail consists of films outside the top 20% by training rating count. Coverage counts distinct recommendations across all 6,894 training titles. Gini measures how unevenly slots are distributed, including movies with zero slots. Their number rose from 6,124 to 6,455.</p></section>
+<section><h2>What happened to retrieval quality?</h2>
+<p>Each method ranked the full training catalog minus prior ratings. Precision measures the fraction of ten slots that recovered held-out four-star or higher ratings. Recall measures the fraction of eligible positive ratings recovered. NDCG rewards earlier hits relative to the best possible order.</p>
+<table><thead><tr><th>Method</th><th>Precision</th><th>Recall</th><th>NDCG</th></tr></thead><tbody><tr><td>Random</td><td>0.00119</td><td>0.00035</td><td>0.00116</td></tr><tr><td>Most Popular</td><td>0.05442</td><td>0.04537</td><td>0.07219</td></tr><tr><td>Item CF</td><td>0.07993</td><td>0.07054</td><td>0.10015</td></tr><tr><td>Popularity Rerank</td><td>0.07517</td><td>0.06588</td><td>0.09462</td></tr></tbody></table>
+<p>Item CF improved NDCG@10 by 0.0280 over Most Popular. Reranking cost 0.00553 relative to Item CF. The paired 95% bootstrap interval for that change was −0.01049 to −0.00116 across 3,000 user resamples with the model and weight fixed.</p>
+<p>Among nine weights, validation selected λ = 0.50 to maximize long-tail share while retaining at least 95% of baseline validation NDCG. Test NDCG fell by 5.52%. <a href="https://github.com/nicolas6060606-dotcom/movielens-popularity-bias/blob/main/figures/07_validation_tradeoff.png">See the validation curves</a></p></section>
+<section id="checks"><h2>What changes when ties or signal requirements change?</h2>
+<p>Two exploratory checks reused the inspected test set and the same penalty. Randomizing only exact score-and-count ties with a fixed seed spread the same 965 tail positions over 818 titles. It left 910 positions without a profile link.</p>
+<p>Prioritizing positive raw CF scores reduced unlinked positions to 30 of 5,880. Three users needed their lists filled from the original CF order. Tail share reached 13.23% and NDCG reached 0.09524. These post-hoc checks help explain the mechanism and require fresh data for confirmation.</p></section>
+<section><h2>Whose preferences are represented?</h2>
+<p>For users with lower-popularity favorites, the gap between recommended and historically liked movies averaged +0.262 on a normalized log-popularity scale under CF and +0.138 after reranking. In the higher-popularity group it moved from +0.036 to −0.083. A common penalty can overshoot for some users. These behavioral groups support a comparison of preference alignment, with no demographic fairness inference.</p>
+<p>Of 8,547 eligible positives, 1,289 concerned films first observed in training at or after the target time. A global chronological check on the same snapshot narrowed 74 users to 20 known users, 19 with a training-catalog rating and 18 with an eligible positive. Eleven also qualified for validation. Removing one user could reverse CF’s NDCG advantage over Most Popular.</p>
+<p>MovieLens records selective ratings. Simulated positions cannot establish actual impressions, viewing, satisfaction or market effects.</p></section>
+</main>
+<footer>MovieLens Latest Small · 100,836 ratings · 610 users · 2018 snapshot<br>
+<a href="https://github.com/nicolas6060606-dotcom/movielens-popularity-bias/blob/main/analysis.ipynb">Research notebook</a> · <a href="https://github.com/nicolas6060606-dotcom/movielens-popularity-bias/tree/main/results">All tables</a> · <a href="https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html">GroupLens terms</a> · <a href="https://doi.org/10.1145/2827872">Harper &amp; Konstan (2015)</a>
+<p>Research questions and comparisons by the project author. OpenAI Codex assisted with implementation, testing, review and presentation.</p></footer>
+<script>
+const data = [{"method": "Item CF", "lambda": "0.000000000", "users": "588", "positions": "5880", "precision": "0.079931973", "recall": "0.070540808", "ndcg": "0.100153266", "long_tail_share": "0.033503401", "catalog_coverage": "0.111691326", "exposure_gini": "0.976214997", "head1_share": "0.652891156", "avg_train_rating_count": "125.485034014", "unique_movies": "770", "unique_tail_movies": "168", "tail_positions": "197", "tail_positions_top_five_tail_movies": "17", "tail_positions_without_profile_link": "0", "all_positions_without_profile_link": "30", "all_positions_without_profile_link_share": "0.005102041", "constraint_fallback_positions": "0", "constraint_fallback_users": "0"}, {"method": "Popularity Rerank", "lambda": "0.500000000", "users": "588", "positions": "5880", "precision": "0.075170068", "recall": "0.065876052", "ndcg": "0.094621024", "long_tail_share": "0.164115646", "catalog_coverage": "0.063678561", "exposure_gini": "0.986057135", "head1_share": "0.545068027", "avg_train_rating_count": "106.341156463", "unique_movies": "439", "unique_tail_movies": "65", "tail_positions": "965", "tail_positions_top_five_tail_movies": "497", "tail_positions_without_profile_link": "910", "all_positions_without_profile_link": "910", "all_positions_without_profile_link_share": "0.154761905", "constraint_fallback_positions": "0", "constraint_fallback_users": "0"}, {"method": "Popularity Rerank (seeded ties)", "lambda": "0.500000000", "users": "588", "positions": "5880", "precision": "0.075170068", "recall": "0.065876052", "ndcg": "0.094621024", "long_tail_share": "0.164115646", "catalog_coverage": "0.172903974", "exposure_gini": "0.955965702", "head1_share": "0.545068027", "avg_train_rating_count": "106.341156463", "unique_movies": "1192", "unique_tail_movies": "818", "tail_positions": "965", "tail_positions_top_five_tail_movies": "17", "tail_positions_without_profile_link": "910", "all_positions_without_profile_link": "910", "all_positions_without_profile_link_share": "0.154761905", "constraint_fallback_positions": "0", "constraint_fallback_users": "0"}, {"method": "Positive-CF Rerank", "lambda": "0.500000000", "users": "588", "positions": "5880", "precision": "0.075850340", "recall": "0.065961086", "ndcg": "0.095243515", "long_tail_share": "0.132312925", "catalog_coverage": "0.103423267", "exposure_gini": "0.974809901", "head1_share": "0.549829932", "avg_train_rating_count": "108.273639456", "unique_movies": "713", "unique_tail_movies": "252", "tail_positions": "778", "tail_positions_top_five_tail_movies": "84", "tail_positions_without_profile_link": "0", "all_positions_without_profile_link": "30", "all_positions_without_profile_link_share": "0.005102041", "constraint_fallback_positions": "30", "constraint_fallback_users": "3"}];
+const metrics = [
+ ['Tail positions','tail_positions'],['Distinct tail films','unique_tail_movies'],
+ ['Catalog coverage','catalog_coverage'],['Exposure Gini','exposure_gini'],
+ ['NDCG at 10','ndcg'],['Unlinked positions','all_positions_without_profile_link']
+];
+const choice = document.querySelector('#choice');
+function draw(){
+ const pair = [data[0],data[choice.selectedIndex+1]];
+ document.querySelector('#chart').innerHTML = metrics.map(([label,key])=>{
+   const values = pair.map(row=>Number(row[key]));
+   const bars = values.map(value=>{
+     const display = key==='catalog_coverage' ? (value*100).toFixed(2)+'%' :
+       Number.isInteger(value) ? value : value.toFixed(5);
+     return '<div class="track"><div class="bar" style="width:'+100*value/Math.max(...values)+'%"></div>'+display+'</div>';
+   });
+   return '<div class="row"><strong>'+label+'</strong><div>'+bars.join('')+'</div></div>';
+ }).join('');
+ document.querySelector('#note').textContent = ['More slots went to fewer films. Exposure became more concentrated.',
+ 'Breaking ties differently spread the same long-tail slots across more movies.',
+ 'Requiring a positive CF score preserved much of the tail gain with fewer unlinked slots than the original rerank.'][choice.selectedIndex];
+}
+choice.addEventListener('change',draw);
+draw();
+</script></html>

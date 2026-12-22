@@ -1,0 +1,9 @@
+# Tested on Windows with CPython 3.12
+certifi==2026.11.20
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+matplotlib==3.10.3
+ipykernel==6.29.5
+nbconvert==7.16.6
+pytest==8.3.5

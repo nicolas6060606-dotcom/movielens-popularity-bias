@@ -1,0 +1,38 @@
+{
+  "archive_bytes": 978202,
+  "sha256": "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436",
+  "md5": "31a303aabbc519bd33d025e44d6c2570",
+  "seed": 20271127,
+  "primary_split_targets": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "global_split_targets": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "k": [
+    5,
+    10,
+    20
+  ],
+  "relevance_threshold": 4.0,
+  "minimum_joint_likes": 3,
+  "similarity_shrinkage": 10.0,
+  "validation_ndcg_retention": 0.95,
+  "penalty_grid": [
+    0.0,
+    0.025,
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "primary_lambda": 0.5,
+  "global_lambda": 0.75
+}

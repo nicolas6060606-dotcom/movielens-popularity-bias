@@ -1,0 +1,7 @@
+protocol,panel,rows,users,movies
+per_user,training,60472,610,6894
+per_user,validation,20173,610,5632
+per_user,test,20191,610,6261
+global,training,80668,522,7867
+global,validation,10084,62,3261
+global,test,10084,74,4428

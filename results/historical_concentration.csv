@@ -1,0 +1,2 @@
+rated_catalog_movies,observed_matrix_fraction,sparsity_fraction,full_catalog_gini,rated_only_gini,top1_rating_share,top5_rating_share,top10_rating_share,top20_rating_share
+9724,0.016968273,0.983031727,0.716804462,0.716280241,0.158276806,0.428210163,0.601025427,0.770815978

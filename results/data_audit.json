@@ -1,0 +1,32 @@
+[
+  {
+    "raw_ratings":100836,
+    "raw_movies":9742,
+    "raw_users":610,
+    "missing_ratings_cells":0,
+    "missing_movie_cells":0,
+    "duplicate_rating_rows":0,
+    "duplicate_user_movie_pairs":0,
+    "duplicate_movie_ids":0,
+    "duplicate_title_rows_beyond_first":5,
+    "invalid_ids":0,
+    "invalid_ratings":0,
+    "invalid_timestamps":0,
+    "orphan_movie_ratings":0,
+    "empty_titles":0,
+    "invalid_genre_tokens":0,
+    "no_genres_listed":34,
+    "children_label_uses":664,
+    "imax_format_label_uses":158,
+    "movies_without_ratings":18,
+    "clean_ratings":100836,
+    "clean_movies":9742,
+    "clean_users":610,
+    "ratings_removed":0,
+    "movies_removed":0,
+    "rating_min":0.5,
+    "rating_max":5.0,
+    "first_rating_utc":"1996-03-29T18:36:55+00:00",
+    "last_rating_utc":"2018-09-24T14:27:30+00:00"
+  }
+]

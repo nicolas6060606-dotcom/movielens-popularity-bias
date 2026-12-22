@@ -1,0 +1,11 @@
+method,tail_rank,movieId,title,training_ratings,positions
+Item CF,1,3503,Solaris (Solyaris) (1972),7,4
+Item CF,2,166528,Rogue One: A Star Wars Story (2016),10,4
+Item CF,3,8366,Saved! (2004),8,3
+Item CF,4,39292,"Good Night, and Good Luck. (2005)",10,3
+Item CF,5,104374,About Time (2013),10,3
+Popularity Rerank,1,13,Balto (1995),1,102
+Popularity Rerank,2,30,Shanghai Triad (Yao a yao yao dao waipo qiao) (1995),1,101
+Popularity Rerank,3,55,Georgia (1995),1,99
+Popularity Rerank,4,75,Big Bully (1996),1,98
+Popularity Rerank,5,77,Nico Icon (1995),1,97

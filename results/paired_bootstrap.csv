@@ -1,0 +1,16 @@
+method,reference,metric,difference,ci_low,ci_high,users,bootstrap_samples
+Item CF,Most Popular,precision,0.025510204,0.018027211,0.033333333,588,3000
+Item CF,Most Popular,recall,0.025170448,0.015697798,0.034137355,588,3000
+Item CF,Most Popular,ndcg,0.027959023,0.016512143,0.039234882,588,3000
+Item CF,Most Popular,long_tail_share,0.033503401,0.023469388,0.044221939,588,3000
+Item CF,Most Popular,mean_log_popularity,-0.110194868,-0.121456674,-0.099598163,588,3000
+Popularity Rerank,Item CF,precision,-0.004761905,-0.009183673,-0.000850340,588,3000
+Popularity Rerank,Item CF,recall,-0.004664756,-0.009103905,-0.000131026,588,3000
+Popularity Rerank,Item CF,ndcg,-0.005532242,-0.010486557,-0.001163234,588,3000
+Popularity Rerank,Item CF,long_tail_share,0.130612245,0.107312925,0.154761905,588,3000
+Popularity Rerank,Item CF,mean_log_popularity,-0.115369877,-0.131862157,-0.099092584,588,3000
+Popularity Rerank,Most Popular,precision,0.020748299,0.012414966,0.029251701,588,3000
+Popularity Rerank,Most Popular,recall,0.020505693,0.010683903,0.029358016,588,3000
+Popularity Rerank,Most Popular,ndcg,0.022426781,0.010429820,0.034177266,588,3000
+Popularity Rerank,Most Popular,long_tail_share,0.164115646,0.135369898,0.193367347,588,3000
+Popularity Rerank,Most Popular,mean_log_popularity,-0.225564745,-0.250621317,-0.201058279,588,3000
