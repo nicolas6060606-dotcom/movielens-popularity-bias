@@ -51,7 +51,7 @@ $env:PYTHONUTF8 = "1"
 .\.venv\Scripts\python.exe -m pytest -q tests/test_study.py
 ```
 
-If `py` is unavailable, use a known CPython 3.12 executable in the first line. `--force` requests a fresh HTTPS download and verifies before replacing the local archive. The downloaded ZIP is read in place. A checksum mismatch stops execution. To view the saved notebook interactively, open it in VS Code or another Jupyter client using the virtual environment. An optional local HTML rendering uses `python -m nbconvert --to html analysis.ipynb` with that environment's Python.
+If `py` is unavailable, use a known CPython 3.12 executable in the first line. `--force` requests a fresh HTTPS download and verifies before replacing the local archive. The downloaded ZIP is read in place. A checksum mismatch stops execution. To run the notebook interactively, open it in VS Code or another Jupyter client using the virtual environment. An optional local HTML rendering uses `python -m nbconvert --to html analysis.ipynb` with that environment's Python.
 
 ## Run the local app
 
@@ -87,7 +87,7 @@ Ratings are selected, observed records and are an imperfect proxy for popularity
 
 | Path | Contents |
 |---|---|
-| `analysis.ipynb` | Executed research notebook with audit, results, and all figures |
+| `analysis.ipynb` | Run to generate the audit, tables and nine figures |
 | `data/README.md`, `download_data.py` | Source, license, pinned checksums, downloader |
 | `src/` | Data splits, shared recommender, metrics, evaluation, static figures |
 | `tests/test_study.py` | Audit, split, ranking, metric, and validation isolation tests |
@@ -110,4 +110,4 @@ The project author defined the research questions, comparison criteria and scope
 
 MovieLens Latest Small, generated September 26, 2018 by GroupLens at the University of Minnesota. This educational snapshot may change. The downloader checks the pinned archive before use. Raw data are excluded. MovieLens-derived material is subject to the [original conditions](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html), including attribution, redistribution under those conditions, no implied endorsement and prior permission for commercial use. [Data provenance](data/README.md)
 
-F. Maxwell Harper and Joseph A. Konstan (2015). [The MovieLens Datasets: History and Context](https://doi.org/10.1145/2827872). ACM TiiS 5(4), Article 19.
+F. Maxwell Harper and Joseph A. Konstan (2015). [The MovieLens Datasets: History and Context](https://files.grouplens.org/papers/harper-tiis2015.pdf). ACM TiiS 5(4), Article 19.
